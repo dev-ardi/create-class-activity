@@ -147,11 +147,13 @@ export function ActivityForm({
               name="customSubject"
               type="text"
               className="form-control"
-              placeholder="Contoh: Bahasa Daerah, Ekonomi, Prakarya"
+              placeholder="Contoh: Ekonomi, Bahasa Daerah"
               value={values.customSubject}
               aria-invalid={Boolean(errors.customSubject)}
               aria-describedby={
-                errors.customSubject ? "error-custom-subject" : undefined
+                errors.customSubject
+                  ? "error-custom-subject helper-custom-subject"
+                  : "helper-custom-subject"
               }
               required
               onChange={(event) => {
@@ -159,6 +161,12 @@ export function ActivityForm({
                 onClearError("customSubject");
               }}
             />
+            <p
+              id="helper-custom-subject"
+              className="text-xs leading-relaxed text-[var(--color-muted)]"
+            >
+              Tuliskan nama mata pelajaran yang akan diajarkan.
+            </p>
             {errors.customSubject ? (
               <p
                 id="error-custom-subject"
@@ -171,104 +179,108 @@ export function ActivityForm({
           </div>
         ) : null}
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2">
-          <div className="space-y-1.5">
-            <label
-              htmlFor="field-level"
-              className="block text-sm font-semibold text-[var(--color-text)]"
-            >
-              Jenjang <span className="text-[var(--color-danger)]">*</span>
-            </label>
-            <select
-              ref={levelRef}
-              id="field-level"
-              name="level"
-              className="form-control"
-              value={values.level}
-              aria-invalid={Boolean(errors.level)}
-              aria-describedby={errors.level ? "error-level" : undefined}
-              required
-              onChange={(event) => {
-                const nextLevel = event.target.value as EducationLevel | "";
-                onChange({
-                  ...values,
-                  level: nextLevel,
-                  grade: "",
-                });
-                onClearError("level");
-                onClearError("grade");
-              }}
-            >
-              <option value="">Pilih jenjang</option>
-              {EDUCATION_LEVELS.map((level) => (
-                <option key={level.value} value={level.value}>
-                  {level.label}
-                </option>
-              ))}
-            </select>
-            {errors.level ? (
-              <p
-                id="error-level"
-                className="flex items-center gap-1.5 text-sm text-[var(--color-danger)]"
+        <div className="space-y-1.5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <label
+                htmlFor="field-level"
+                className="block text-sm font-semibold text-[var(--color-text)]"
               >
-                <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{errors.level}</span>
-              </p>
-            ) : null}
+                Jenjang <span className="text-[var(--color-danger)]">*</span>
+              </label>
+              <select
+                ref={levelRef}
+                id="field-level"
+                name="level"
+                className="form-control"
+                value={values.level}
+                aria-invalid={Boolean(errors.level)}
+                aria-describedby={errors.level ? "error-level" : undefined}
+                required
+                onChange={(event) => {
+                  const nextLevel = event.target.value as EducationLevel | "";
+                  onChange({
+                    ...values,
+                    level: nextLevel,
+                    grade: "",
+                  });
+                  onClearError("level");
+                  onClearError("grade");
+                }}
+              >
+                <option value="">Pilih jenjang</option>
+                {EDUCATION_LEVELS.map((level) => (
+                  <option key={level.value} value={level.value}>
+                    {level.label}
+                  </option>
+                ))}
+              </select>
+              {errors.level ? (
+                <p
+                  id="error-level"
+                  className="flex items-center gap-1.5 text-sm text-[var(--color-danger)]"
+                >
+                  <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{errors.level}</span>
+                </p>
+              ) : null}
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="field-grade"
+                className="block text-sm font-semibold text-[var(--color-text)]"
+              >
+                Kelas <span className="text-[var(--color-danger)]">*</span>
+              </label>
+              <select
+                ref={gradeRef}
+                id="field-grade"
+                name="grade"
+                className="form-control"
+                value={values.grade}
+                disabled={!selectedLevelMeta}
+                aria-invalid={Boolean(errors.grade)}
+                aria-describedby={
+                  errors.grade
+                    ? "error-grade helper-grade"
+                    : !selectedLevelMeta
+                      ? "helper-grade"
+                      : undefined
+                }
+                required
+                onChange={(event) => {
+                  onChange({ ...values, grade: event.target.value });
+                  onClearError("grade");
+                }}
+              >
+                <option value="">Pilih kelas</option>
+                {selectedLevelMeta?.grades.map((grade) => (
+                  <option key={grade} value={grade}>
+                    Kelas {grade}
+                  </option>
+                ))}
+              </select>
+              {errors.grade ? (
+                <p
+                  id="error-grade"
+                  className="flex items-center gap-1.5 text-sm text-[var(--color-danger)]"
+                >
+                  <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{errors.grade}</span>
+                </p>
+              ) : null}
+            </div>
           </div>
 
-          <div className="space-y-1.5">
-            <label
-              htmlFor="field-grade"
-              className="block text-sm font-semibold text-[var(--color-text)]"
+          {!selectedLevelMeta ? (
+            <p
+              id="helper-grade"
+              className="text-xs leading-relaxed text-[var(--color-muted)]"
             >
-              Kelas <span className="text-[var(--color-danger)]">*</span>
-            </label>
-            <select
-              ref={gradeRef}
-              id="field-grade"
-              name="grade"
-              className="form-control"
-              value={values.grade}
-              disabled={!selectedLevelMeta}
-              aria-invalid={Boolean(errors.grade)}
-              aria-describedby={
-                errors.grade
-                  ? "error-grade"
-                  : !selectedLevelMeta
-                    ? "helper-grade"
-                    : undefined
-              }
-              required
-              onChange={(event) => {
-                onChange({ ...values, grade: event.target.value });
-                onClearError("grade");
-              }}
-            >
-              <option value="">
-                {selectedLevelMeta ? "Pilih kelas" : "Pilih jenjang dulu"}
-              </option>
-              {selectedLevelMeta?.grades.map((grade) => (
-                <option key={grade} value={grade}>
-                  Kelas {grade}
-                </option>
-              ))}
-            </select>
-            {!selectedLevelMeta && !errors.grade ? (
-              <p id="helper-grade" className="text-xs text-[var(--color-muted)]">
-                Opsi kelas menyesuaikan jenjang.
-              </p>
-            ) : null}
-            {errors.grade ? (
-              <p
-                id="error-grade"
-                className="flex items-center gap-1.5 text-sm text-[var(--color-danger)]"
-              >
-                <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{errors.grade}</span>
-              </p>
-            ) : null}
-          </div>
+              Opsi kelas menyesuaikan jenjang.
+            </p>
+          ) : null}
         </div>
 
         <div className="space-y-1.5">
@@ -330,14 +342,17 @@ export function ActivityForm({
             name="topic"
             type="text"
             className="form-control"
-            placeholder="Contoh: Sistem Pencernaan, Pecahan Senilai"
+            placeholder="Contoh: Sistem Pencernaan"
             value={values.topic}
             aria-describedby="helper-topic"
             onChange={(event) =>
               onChange({ ...values, topic: event.target.value })
             }
           />
-          <p id="helper-topic" className="text-xs text-[var(--color-muted)]">
+          <p
+            id="helper-topic"
+            className="text-xs leading-relaxed text-[var(--color-muted)]"
+          >
             Digunakan untuk menyesuaikan instruksi dan pertanyaan pemantik.
           </p>
         </div>
@@ -356,15 +371,18 @@ export function ActivityForm({
             id="field-objective"
             name="learningObjective"
             rows={3}
-            className="form-control resize-y"
-            placeholder="Contoh: Siswa mampu menjelaskan hubungan antarorgan pencernaan"
+            className="form-control min-h-[96px] resize-y leading-relaxed"
+            placeholder="Contoh: Menjelaskan fungsi organ pencernaan"
             value={values.learningObjective}
             aria-describedby="helper-objective"
             onChange={(event) =>
               onChange({ ...values, learningObjective: event.target.value })
             }
           />
-          <p id="helper-objective" className="text-xs text-[var(--color-muted)]">
+          <p
+            id="helper-objective"
+            className="text-xs leading-relaxed text-[var(--color-muted)]"
+          >
             Membantu mengarahkan penutup aktivitas ke inti pelajaran.
           </p>
         </div>

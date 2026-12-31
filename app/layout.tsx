@@ -9,7 +9,7 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "KelasAktif: Generator Aktivitas Pembuka Kelas",
+  title: "Mulai Kelas: Generator Aktivitas Pembuka Kelas",
   description:
     "Temukan tiga ide aktivitas pembuka kelas berbasis template lokal sesuai mata pelajaran, jenjang, durasi, topik, dan tujuan belajar.",
 };

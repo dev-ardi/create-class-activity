@@ -39,7 +39,7 @@ export function formatAllActivities(
   input: NormalizedActivityInput
 ): string {
   const headerLines = [
-    "KelasAktif: 3 Aktivitas Pembuka Kelas",
+    "Mulai Kelas: 3 Aktivitas Pembuka Kelas",
     `Mata pelajaran: ${input.subject}`,
     `Jenjang/kelas: ${input.level} Kelas ${input.grade}`,
     `Batas durasi: ${input.duration} menit`,

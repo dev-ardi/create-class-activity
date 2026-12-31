@@ -185,8 +185,14 @@ export function KelasAktifApp() {
     window.print();
   };
 
+  const isEmptyView = !results && !emptyReasonMessage;
+
   return (
-    <div className="workspace-grid grid grid-cols-1 items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-8">
+    <div
+      className={`workspace-grid grid grid-cols-1 gap-6 lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-8 ${
+        isEmptyView ? "lg:items-stretch" : "lg:items-start"
+      }`}
+    >
       <div className="visually-hidden" role="status" aria-live="polite">
         {liveStatus}
       </div>

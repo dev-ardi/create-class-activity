@@ -5,9 +5,13 @@ import {
   Check,
   ClipboardList,
   Copy,
+  Lightbulb,
   Printer,
   RefreshCw,
+  Smile,
+  Users,
 } from "lucide-react";
+import { CATEGORY_META } from "@/lib/constants";
 import { ActivityCard } from "./activity-card";
 import type {
   GeneratedActivity,
@@ -67,7 +71,7 @@ export function ActivityResults({
     return (
       <section
         aria-labelledby="empty-results-heading"
-        className="no-print surface-card flex min-h-[340px] flex-col items-center justify-center p-8 text-center sm:p-10"
+        className="no-print surface-card flex h-full min-h-[340px] flex-col items-center justify-center p-8 text-center sm:p-10"
       >
         <span
           className="mb-4 flex h-12 w-12 items-center justify-center rounded-[12px] bg-[var(--color-surface-subtle)] text-[var(--color-primary)]"
@@ -84,8 +88,31 @@ export function ActivityResults({
         <p className="mt-2 max-w-md text-sm leading-relaxed text-[var(--color-muted)]">
           Pilih mata pelajaran, jenjang dan kelas, serta durasi di formulir
           sebelah kiri. Tekan <strong>Buat 3 Aktivitas</strong> untuk mendapatkan
-          satu ide menyenangkan, satu kolaboratif, dan satu berpikir kritis.
+          tiga format berbeda:
         </p>
+        <ul
+          aria-label="Kategori aktivitas yang dihasilkan"
+          className="mt-5 flex flex-wrap items-center justify-center gap-2"
+        >
+          <li
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${CATEGORY_META.fun.badgeClass}`}
+          >
+            <Smile className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Fun / Playful</span>
+          </li>
+          <li
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${CATEGORY_META.collaborative.badgeClass}`}
+          >
+            <Users className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Collaborative</span>
+          </li>
+          <li
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${CATEGORY_META["critical-thinking"].badgeClass}`}
+          >
+            <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Critical Thinking</span>
+          </li>
+        </ul>
       </section>
     );
   }
@@ -94,7 +121,7 @@ export function ActivityResults({
     <section aria-labelledby="results-heading" className="space-y-5">
       <div className="print-only mb-4 border-b border-[#c9d1c9] pb-3">
         <p className="text-xs font-semibold tracking-[0.06em] uppercase">
-          KelasAktif
+          Mulai Kelas
         </p>
         <h1 className="mt-1 text-xl font-bold">
           3 Aktivitas Pembuka Kelas

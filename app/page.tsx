@@ -14,7 +14,7 @@ export default function HomePage() {
               <BookOpen className="h-5 w-5" strokeWidth={2} />
             </span>
             <span className="text-lg font-bold tracking-tight text-[var(--color-text)]">
-              KelasAktif
+              Mulai Kelas
             </span>
           </div>
           {/* <p className="hidden text-sm text-[var(--color-muted)] sm:block">
@@ -43,7 +43,7 @@ export default function HomePage() {
 
       <footer className="no-print mt-12 border-t border-[var(--color-border)] bg-[var(--color-surface)]">
         <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-1 px-4 py-5 text-sm text-[var(--color-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <p>KelasAktif. Alat bantu persiapan mengajar berbasis template lokal.</p>
+          <p>Mulai Kelas. Alat bantu persiapan mengajar berbasis template lokal.</p>
           <p>Data input tidak disimpan ke server maupun penyimpanan browser.</p>
         </div>
       </footer>
